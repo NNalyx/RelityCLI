@@ -1,4 +1,4 @@
-"""Console-free Windows entry point used by the Jarvis installer."""
+"""Console-free Windows entry point used by the RelityCLI installer."""
 from __future__ import annotations
 
 import os
@@ -31,8 +31,8 @@ def main() -> None:
 
             ctypes.windll.user32.MessageBoxW(
                 None,
-                f"Jarvis could not start. See the log file:\n{log_dir / 'desktop.log'}",
-                "Jarvis Desktop",
+                f"RelityCLI could not start. See the log file:\n{log_dir / 'desktop.log'}",
+                "RelityCLI",
                 0x10,
             )
         except Exception:

@@ -111,7 +111,7 @@ window.JarvisPhoneSession = (() => {
       invalid_invite: "Ссылка неполная. Создайте новый QR-код на Mac.",
       storage_unavailable: "Safari не смог сохранить ключ телефона. Откройте QR-код в обычной вкладке Safari.",
       invite_expired: "QR-код истёк или уже использован. Создайте новый код на Mac.",
-      pair_required: "Отсканируйте QR-код в настройках Jarvis на Mac.",
+      pair_required: "Отсканируйте QR-код в настройках RelityCLI на Mac.",
     };
 
   return { authenticate, message: result => messages[result] };

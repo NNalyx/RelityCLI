@@ -55,7 +55,7 @@ except Exception:
     Image = None  # type: ignore
 
 
-app = FastAPI(title="Jarvis MLX Server", version="1.0.0")
+app = FastAPI(title="RelityCLI MLX Server", version="1.0.0")
 
 # Глобальное состояние
 MODEL_STATE: Dict[str, Any] = {
@@ -152,7 +152,7 @@ def _apply_chat_template(
     """Применить чат-шаблон модели, если он доступен.
 
     Включаем thinking (enable_thinking=True), чтобы модель могла рассуждать
-    перед ответом. Jarvis-клиент сам обрабатывает <think>...</think> блоки.
+    перед ответом. RelityCLI-клиент сам обрабатывает <think>...</think> блоки.
     """
     msgs = []
     for m in messages:
@@ -684,7 +684,7 @@ def load_model(model_path: str):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Jarvis MLX Server")
+    parser = argparse.ArgumentParser(description="RelityCLI MLX Server")
     parser.add_argument("--model", required=True, help="Путь к папке с MLX/HF моделью")
     parser.add_argument("--host", default="127.0.0.1", help="Хост")
     parser.add_argument("--port", type=int, default=8080, help="Порт")

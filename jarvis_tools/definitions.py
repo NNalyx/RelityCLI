@@ -335,7 +335,7 @@ TOOLS_DEFINITION = [
         "type": "function",
         "function": {
             "name": "transcribe_video",
-            "description": "Transcribe speech from a local video or audio file using the GigaAM Multilingual model already installed and used by Jarvis voice input. Pass the full file path. Supports media formats readable by ffmpeg. Returns the transcript text to you so you can summarize, answer questions, or quote it. Does not download another model or write output files.",
+            "description": "Transcribe speech from a local video or audio file using the GigaAM Multilingual model already installed and used by RelityCLI voice input. Pass the full file path. Supports media formats readable by ffmpeg. Returns the transcript text to you so you can summarize, answer questions, or quote it. Does not download another model or write output files.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -349,7 +349,7 @@ TOOLS_DEFINITION = [
         "type": "function",
         "function": {
             "name": "manage_memory",
-            "description": "Search or change Jarvis's persistent local vector memory. Use search for a specific remembered fact, read only when the user asks to list everything, write to replace memory, append to add facts, or clear to forget everything. Never store secrets or credentials.",
+            "description": "Search or change RelityCLI's persistent local vector memory. Use search for a specific remembered fact, read only when the user asks to list everything, write to replace memory, append to add facts, or clear to forget everything. Never store secrets or credentials.",
             "parameters": {
                 "type": "object",
                 "properties": {

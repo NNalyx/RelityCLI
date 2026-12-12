@@ -1,4 +1,4 @@
-"""Core data types for Jarvis."""
+"""Core data types for RelityCLI."""
 from typing import Any, Dict, Optional
 
 

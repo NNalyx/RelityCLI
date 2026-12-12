@@ -39,14 +39,14 @@ def _get_config_and_active_server() -> tuple[Dict[str, Any], Dict[str, Any], str
     presets = config.get("presets") or []
     active_index = int(config.get("active_preset_index", 0) or 0)
     if not presets:
-        raise RuntimeError("В JARVIS пока нет настроенного пресета с llama-server.")
+        raise RuntimeError("В RelityCLI пока нет настроенного пресета с llama-server.")
     if active_index < 0 or active_index >= len(presets):
         active_index = 0
     active = presets[active_index]
     if str(active.get("backend", "llama-server")).lower() != "llama-server":
         active = next((p for p in presets if str(p.get("backend", "llama-server")).lower() == "llama-server"), None)
     if not active:
-        raise RuntimeError("Не найден пресет JARVIS на базе llama-server.")
+        raise RuntimeError("Не найден пресет RelityCLI на базе llama-server.")
     raw_path = str(active.get("llama_server_path") or "").strip()
     if not raw_path:
         raise RuntimeError("В активном пресете не указан путь к llama-server.")
@@ -79,7 +79,7 @@ def _latest_prerelease() -> Dict[str, Any]:
     if not arch:
         raise RuntimeError("Поиск и установка сборок настроены для Mac с Apple Silicon.")
     feed_url = f"https://github.com/{REPOSITORY}/releases.atom"
-    feed_request = urllib.request.Request(feed_url, headers={"User-Agent": "Mozilla/5.0 JarvisDesktop"})
+    feed_request = urllib.request.Request(feed_url, headers={"User-Agent": "Mozilla/5.0 RelityCLI"})
     try:
         with urllib.request.urlopen(feed_request, timeout=12) as response:
             feed = response.read().decode("utf-8", "replace")
@@ -89,7 +89,7 @@ def _latest_prerelease() -> Dict[str, Any]:
     tags = re.findall(r"<title>\s*(b\d{4,})\s*(?::.*?)?</title>", feed, flags=re.IGNORECASE)
     for tag in tags:
         assets_url = f"https://github.com/{REPOSITORY}/releases/expanded_assets/{tag}"
-        assets_request = urllib.request.Request(assets_url, headers={"User-Agent": "Mozilla/5.0 JarvisDesktop"})
+        assets_request = urllib.request.Request(assets_url, headers={"User-Agent": "Mozilla/5.0 RelityCLI"})
         try:
             with urllib.request.urlopen(assets_request, timeout=8) as response:
                 assets_html = response.read().decode("utf-8", "replace")
@@ -109,7 +109,7 @@ def _latest_prerelease() -> Dict[str, Any]:
 def _lookup_asset_digest(tag: str, asset_name: str) -> Optional[str]:
     """Ask GitHub for an asset digest when its API rate limit permits."""
     url = f"https://api.github.com/repos/{REPOSITORY}/releases/tags/{tag}"
-    request = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "JarvisDesktop/llama-runtime"})
+    request = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "RelityCLI/llama-runtime"})
     try:
         with urllib.request.urlopen(request, timeout=4) as response:
             release = json.load(response)
@@ -149,7 +149,7 @@ def check_for_update() -> Dict[str, Any]:
 def _download_asset(asset: Dict[str, Any], archive_path: Path) -> None:
     request = urllib.request.Request(
         asset["browser_download_url"],
-        headers={"User-Agent": "JarvisDesktop/llama-runtime"},
+        headers={"User-Agent": "RelityCLI/llama-runtime"},
     )
     digest = hashlib.sha256()
     with urllib.request.urlopen(request, timeout=60) as response, archive_path.open("wb") as output:
@@ -259,7 +259,7 @@ def install_latest() -> Dict[str, Any]:
             "installed_path": target_path,
             "updated_presets": changed,
             "restart_required": True,
-            "message": f"{tag} установлена. Перезапустите JARVIS, чтобы использовать обновлённый сервер.",
+            "message": f"{tag} установлена. Перезапустите RelityCLI, чтобы использовать обновлённый сервер.",
         }
     finally:
         _UPDATE_LOCK.release()

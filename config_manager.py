@@ -249,7 +249,7 @@ def find_vosk_large_model():
 
 
 def resolve_llama_server_executable(path: str) -> str:
-    """llama.exe — CLI, для Jarvis нужен llama-server.exe."""
+    """llama.exe — CLI, для RelityCLI нужен llama-server.exe."""
     normalized = normalize_path(path)
     base_name = os.path.basename(normalized).lower()
     server_dir = os.path.dirname(normalized)
@@ -276,7 +276,7 @@ def resolve_llama_server_executable(path: str) -> str:
 
 def print_setup_instructions():
     print("\n" + "="*70)
-    print(" 🚀 НАСТРОЙКА JARVIS WEB UI (LLAMA.CPP)")
+    print(" 🚀 НАСТРОЙКА RelityCLI WEB UI (LLAMA.CPP)")
     print("="*70)
     print("\n📌 ЧТО НУЖНО СКАЧАТЬ И КУДА:")
     print("1. llama-server (исполняемый файл):")

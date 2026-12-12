@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Jarvis AI Assistant CLI - compatibility re-export module.
+RelityCLI AI Assistant CLI - compatibility re-export module.
 
 The implementation has been split into logical packages under:
   jarvis_core, jarvis_memory, jarvis_tts, jarvis_ui, jarvis_tools, jarvis_agent.

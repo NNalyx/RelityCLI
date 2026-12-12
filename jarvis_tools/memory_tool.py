@@ -6,7 +6,7 @@ from jarvis_core.types import ToolResult
 
 
 def manage_memory(operation: str, content: Optional[str] = None) -> ToolResult:
-    """Управление долговременной памятью Jarvis
+    """Управление долговременной памятью RelityCLI
 
     Операции:
     - read: Прочитать всю сохраненную память

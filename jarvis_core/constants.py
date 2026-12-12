@@ -1,4 +1,4 @@
-"""Global constants, feature flags, and optional imports for Jarvis."""
+"""Global constants, feature flags, and optional imports for RelityCLI."""
 import os
 from pathlib import Path
 

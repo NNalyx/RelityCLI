@@ -1,4 +1,4 @@
-"""Transcribe a local audio/video file with Jarvis's already configured GigaAM."""
+"""Transcribe a local audio/video file with RelityCLI's already configured GigaAM."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ def transcribe_video(path: str, activator: Any = None) -> ToolResult:
     try:
         import jarvis_voice
     except ImportError as exc:
-        return ToolResult(False, None, f"Failed to load the Jarvis GigaAM module: {exc}")
+        return ToolResult(False, None, f"Failed to load the RelityCLI GigaAM module: {exc}")
 
     available, reason = jarvis_voice._supports_gigaam()
     if not available:
@@ -94,12 +94,12 @@ def transcribe_video(path: str, activator: Any = None) -> ToolResult:
     if inference_error:
         return ToolResult(False, {
             "source": str(source),
-            "engine": "GigaAM Multilingual (Jarvis)",
+            "engine": "GigaAM Multilingual (RelityCLI)",
             "transcript": transcript,
         }, f"GigaAM transcription failed: {inference_error}")
     return ToolResult(True, {
         "source": str(source),
-        "engine": "GigaAM Multilingual (Jarvis)",
+        "engine": "GigaAM Multilingual (RelityCLI)",
         "transcript": transcript,
         "characters": len(transcript),
     })

@@ -38,7 +38,7 @@
 
   function request(operation, args = {}) {
     if (!online || socket?.readyState !== WebSocket.OPEN) {
-      return Promise.reject(new Error("Jarvis на Mac сейчас офлайн."));
+      return Promise.reject(new Error("RelityCLI на Mac сейчас офлайн."));
     }
     const id = crypto.randomUUID();
     return new Promise((resolve, reject) => {
@@ -114,7 +114,7 @@
         });
       }
       if (url.pathname === "/api/log_frontend_perf") return json({ ok: true });
-      return json({ detail: "Доступно в Jarvis на Mac." }, 403);
+      return json({ detail: "Доступно в RelityCLI на Mac." }, 403);
     } catch (error) {
       return json({ detail: error.message }, 503);
     }
@@ -157,12 +157,12 @@
       initialized = true;
       document.querySelector("#loading-screen").classList.add("hidden");
       document.querySelector(".shell").classList.remove("hidden");
-      status(enabled ? "Подключено к Jarvis" : "Просмотр чатов · запуск агента отключён");
+      status(enabled ? "Подключено к RelityCLI" : "Просмотр чатов · запуск агента отключён");
       await refreshActivePlan();
       await syncPhoneChats();
     } catch {
       if (!current()) return;
-      status("Жду ответа от Jarvis на Mac…", !initialized, true);
+      status("Жду ответа от RelityCLI на Mac…", !initialized, true);
       prepareTimer = setTimeout(() => {
         if (current()) prepare(attempt);
       }, retry);
@@ -185,12 +185,12 @@
     previousSocket?.close();
     rejectPendingRequests();
     const invite = new URLSearchParams(location.hash.slice(1)).get("pair");
-    status(invite !== null ? "Подключаю телефон по QR-коду…" : "Подключаюсь к Jarvis на Mac…", !initialized, true);
+    status(invite !== null ? "Подключаю телефон по QR-коду…" : "Подключаюсь к RelityCLI на Mac…", !initialized, true);
     try {
       const result = await JarvisPhoneSession.authenticate(invite);
       if (attempt !== connectionAttempt) return;
       if (result === "host_offline") {
-        status("Жду запуска Jarvis на Mac…", !initialized, true);
+        status("Жду запуска RelityCLI на Mac…", !initialized, true);
         retryTimer = setTimeout(connect, retry);
         retry = Math.min(retry * 2, 15000);
         return;
@@ -226,7 +226,7 @@
             rejectPendingRequests();
             setServerState(false);
             heroBadge.textContent = "Mac офлайн";
-            status("Jarvis на Mac сейчас офлайн.");
+            status("RelityCLI на Mac сейчас офлайн.");
           }
         } else if (frame.type === "ui") {
           const { request: id, part, last, status: code } = frame.data;
@@ -255,7 +255,7 @@
         if (code === 4002) {
           initialized = false;
           clearChatLog();
-          return status("Jarvis открыт в другой вкладке.", true);
+          return status("RelityCLI открыт в другой вкладке.", true);
         }
         reconnect();
       });
@@ -271,13 +271,13 @@
   function rejectPendingRequests() {
     for (const entry of pending.values()) {
       clearTimeout(entry.timeout);
-      entry.reject(new Error("Связь с Jarvis прервалась."));
+      entry.reject(new Error("Связь с RelityCLI прервалась."));
     }
     pending.clear();
   }
 
   function reconnect() {
-    status("Восстанавливаю связь с Jarvis…", !initialized, true);
+    status("Восстанавливаю связь с RelityCLI…", !initialized, true);
     retryTimer = setTimeout(connect, retry);
     retry = Math.min(retry * 2, 15000);
   }

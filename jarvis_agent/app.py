@@ -1,4 +1,4 @@
-"""Jarvis console application entry point."""
+"""RelityCLI console application entry point."""
 import base64
 import json
 import os
@@ -34,7 +34,7 @@ from .agent import QwenAgent
 
 
 class QwenAgentApp:
-    """Консольное приложение Jarvis AI Assistant"""
+    """Консольное приложение RelityCLI AI Assistant"""
 
     def __init__(self, interactive_prompts: bool = True, init_voice: bool = True, init_telegram: bool = True):
         self.show_thinking = True
@@ -209,7 +209,7 @@ class QwenAgentApp:
                 if self.telegram_bot.bot:
                     print(f"  Бот: @{self.telegram_bot.bot.get_me().username}")
                 else:
-                    print(f"  {Colors.YELLOW}⚠ Бот не инициализирован — перезапустите Jarvis{Colors.RESET}")
+                    print(f"  {Colors.YELLOW}⚠ Бот не инициализирован — перезапустите RelityCLI{Colors.RESET}")
             elif self.telegram_bot and self.telegram_bot.bot_token:
                 UI.print_status("Telegram бот подключён, но требует верификации", "warning")
             else:
@@ -254,7 +254,7 @@ class QwenAgentApp:
         print(f"\n{Colors.WHITE}Инструкция:{Colors.RESET}")
         print(f"  1. Откройте {Colors.BRIGHT_CYAN}@BotFather{Colors.RESET} в Telegram")
         print(f"  2. Отправьте: {Colors.YELLOW}/newbot{Colors.RESET}")
-        print(f"  3. Введите имя бота (например: Jarvis Assistant)")
+        print(f"  3. Введите имя бота (например: RelityCLI Assistant)")
         print(f"  4. Введите username бота (должен заканчиваться на 'bot')")
         print(f"  5. Скопируйте полученный токен")
         print(f"\n{Colors.BRIGHT_CYAN}Пример токена:{Colors.RESET} 1234567890:ABCdefGHIjklMNOpqrsTUVwxyz")
@@ -327,7 +327,7 @@ class QwenAgentApp:
         """
         # Проверяем что бот ещё активен
         if not self.telegram_bot or not self.telegram_bot.is_verified:
-            return ("⚠️ Jarvis недоступен", None)
+            return ("⚠️ RelityCLI недоступен", None)
 
         # Проверяем хозяина
         if from_id != self.telegram_bot.host_id:
@@ -445,8 +445,8 @@ class QwenAgentApp:
             return None
 
     def _get_jarvis_status(self) -> str:
-        """Получить статус Jarvis для Telegram"""
-        status = "Jarvis онлайн\n\n"
+        """Получить статус RelityCLI для Telegram"""
+        status = "RelityCLI онлайн\n\n"
         max_iterations_label = "∞" if self.agent.max_iterations <= 0 else str(self.agent.max_iterations)
         status += f"📊 Итераций максимум: {max_iterations_label}\n"
         status += f"🧠 Поток: {'вкл' if self.streaming else 'выкл'}\n"

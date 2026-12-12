@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ru" class="phone-relay-page">
 <head>
-  <link rel="stylesheet" href="/phone-app.css?v=1ea5de13e91d5e43">
+  <link rel="stylesheet" href="/phone-app.css?v=a7efd26c47610073">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#060607">
-  <title>Jarvis CLI</title>
-  <link rel="stylesheet" href="/static/app.css?v=1ea5de13e91d5e43">
+  <title>RelityCLI</title>
+  <link rel="stylesheet" href="/static/app.css?v=a7efd26c47610073">
   <link rel="stylesheet" href="/static/vendor/atom-one-dark.min.css"> <!-- локально: работает офлайн -->
 </head>
 <body class="phone-relay-ui">
@@ -23,7 +23,7 @@
     <div class="loading-content">
       <div class="loading-brand">
         <div class="loading-brand-mark jarvis-mark" aria-hidden="true"></div>
-        <h1>Jarvis</h1>
+        <h1>RelityCLI</h1>
         <a id="phone-legacy-link" class="hint hidden" href="/legacy.html">Открыть прежний интерфейс</a>
       </div>
       <p class="loading-subtitle" id="startup-subtitle">Подготавливаю рабочее пространство…</p>
@@ -39,7 +39,7 @@
         </p>
         <div class="loading-actions client-mode-actions">
           <button id="continue-without-model-setup-btn" type="button" class="ghost">Продолжить без модели</button>
-          <p class="hint">Для клиентского компьютера: подключитесь к Jarvis на компьютере-хозяине, модель здесь не нужна.</p>
+          <p class="hint">Для клиентского компьютера: подключитесь к RelityCLI на компьютере-хозяине, модель здесь не нужна.</p>
         </div>
         <form id="preset-setup-form" class="preset-form">
           <label class="label" for="preset-name-input">Название пресета</label>
@@ -60,7 +60,7 @@
               <option value="">— сервер не найден автоматически —</option>
             </select>
             <input id="preset-llama-input" class="text-input" type="text" placeholder="Будет найден автоматически" required>
-            <p class="hint" id="preset-llama-hint">Jarvis сам ищет llama-server. Если он не найден, укажите путь вручную.</p>
+            <p class="hint" id="preset-llama-hint">RelityCLI сам ищет llama-server. Если он не найден, укажите путь вручную.</p>
           </div>
 
           <label class="label" for="preset-model-input">Путь к модели</label>
@@ -195,7 +195,7 @@
 
       <div class="loading-status">
         <span class="spinner" aria-hidden="true"></span>
-        <span id="loading-status-text" role="status">Подключаюсь к Jarvis на Mac…</span>
+        <span id="loading-status-text" role="status">Подключаюсь к RelityCLI на Mac…</span>
       </div>
       <button id="phone-retry" class="ghost hidden" type="button">Повторить подключение</button>
     </div>
@@ -234,7 +234,7 @@
       <div class="brand">
         <div class="brand-mark jarvis-mark" aria-hidden="true"></div>
         <div class="brand-copy">
-          <h1>Jarvis</h1>
+          <h1>RelityCLI</h1>
         <a id="phone-legacy-link" class="hint hidden" href="/legacy.html">Открыть прежний интерфейс</a>
           <div class="brand-kicker">Локальный агент</div>
         </div>
@@ -294,7 +294,7 @@
             <div class="system-check-icon" id="system-check-icon">⚠️</div>
             <div class="system-check-text">
               <div class="system-check-title" id="system-check-title">Проверка системы</div>
-              <div class="system-check-message" id="system-check-message">Обнаружены проблемы, которые могут мешать работе Jarvis.</div>
+              <div class="system-check-message" id="system-check-message">Обнаружены проблемы, которые могут мешать работе RelityCLI.</div>
             </div>
             <button id="system-check-close" class="system-check-close" type="button" aria-label="Закрыть">×</button>
           </div>
@@ -350,7 +350,7 @@
             </div>
           </section>
           <div class="composer-surface">
-          <textarea id="message-input" aria-label="Сообщение Jarvis" placeholder="Опишите задачу или задайте вопрос…" rows="2"></textarea>
+          <textarea id="message-input" aria-label="Сообщение RelityCLI" placeholder="Опишите задачу или задайте вопрос…" rows="2"></textarea>
           <div id="paste-preview" class="paste-preview is-empty"></div>
           <div class="composer-bar">
             <div class="composer-left">
@@ -478,16 +478,16 @@
         <div class="settings-tabpanel" id="settings-model" role="tabpanel" aria-labelledby="settings-tab-model" tabindex="0">
           <section class="settings-panel" id="phone-model-panel">
             <h3 id="phone-model-label">Модель на Mac</h3>
-            <p class="hint">Jarvis использует выбранную на Mac модель и её инструменты.</p>
+            <p class="hint">RelityCLI использует выбранную на Mac модель и её инструменты.</p>
           </section>
           <section class="settings-panel">
             <h3>Сжатие контекста</h3>
-            <p class="hint">Когда контекст заполняется, Jarvis сокращает старые шаги, готовит краткую выжимку активной моделью и продолжает задачу. Переписка остаётся в чате.</p>
+            <p class="hint">Когда контекст заполняется, RelityCLI сокращает старые шаги, готовит краткую выжимку активной моделью и продолжает задачу. Переписка остаётся в чате.</p>
             <p class="hint">Ручное сжатие доступно в меню чата и по сочетанию ⌘/Ctrl + Shift + K.</p>
           </section>
           <section class="settings-panel">
             <h3>Системный промт</h3>
-            <p class="hint" id="system-prompt-hint">Выберите, какой системный промт использует Jarvis.</p>
+            <p class="hint" id="system-prompt-hint">Выберите, какой системный промт использует RelityCLI.</p>
             <div id="system-prompt-list" class="system-prompt-list"></div>
             <button id="system-prompt-add-btn" type="button" class="primary system-prompt-add-btn">Добавить промт</button>
           </section>
@@ -503,7 +503,7 @@
             <label class="toggle-row" for="tts-toggle">
               <span>
                 <strong class="toggle-title">Озвучка</strong>
-                <span class="toggle-hint" id="tts-toggle-hint">Голосовой вывод Jarvis через OmniVoice</span>
+                <span class="toggle-hint" id="tts-toggle-hint">Голосовой вывод RelityCLI через OmniVoice</span>
               </span>
               <span class="toggle-switch">
                 <input id="tts-toggle" type="checkbox">
@@ -532,11 +532,11 @@
         </div>
         <div class="settings-tabpanel" id="settings-devices" role="tabpanel" aria-labelledby="settings-tab-devices" tabindex="0" hidden>
           <section class="settings-panel remote-device-panel">
-            <h3>Другие устройства Jarvis</h3>
+            <h3>Другие устройства RelityCLI</h3>
             <p class="hint">Подключите устройство в той же сети. Модель и файловые инструменты работают на этом компьютере. Команды и управление рабочим столом выполняются на выбранном устройстве.</p>
             <div class="remote-device-host">
               <strong>Подключить к этому устройству</strong>
-              <p class="hint">Покажите код только тому устройству, которому разрешаете полный доступ к Jarvis.</p>
+              <p class="hint">Покажите код только тому устройству, которому разрешаете полный доступ к RelityCLI.</p>
               <button id="remote-pair-start-btn" class="ghost" type="button">Показать код подключения</button>
               <div id="remote-pair-code-wrap" class="remote-pair-code-wrap hidden">
                 <span id="remote-pair-address" class="remote-pair-address"></span>
@@ -549,7 +549,7 @@
                 <strong>Найденные устройства</strong>
                 <button id="remote-discovery-refresh-btn" class="ghost" type="button">Обновить</button>
               </div>
-              <span id="remote-discovery-status" class="hint" aria-live="polite">Ищу Jarvis в локальной сети…</span>
+              <span id="remote-discovery-status" class="hint" aria-live="polite">Ищу RelityCLI в локальной сети…</span>
               <div id="remote-discovery-list" class="remote-discovery-list"></div>
             </div>
             <form id="remote-pair-connect-form" class="remote-pair-connect-form">
@@ -561,7 +561,7 @@
               </details>
               <label class="label" for="remote-pair-code-input">Код из шести цифр</label>
               <input id="remote-pair-code-input" class="text-input" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
-              <button id="remote-pair-connect-btn" class="primary" type="submit">Подключить Jarvis</button>
+              <button id="remote-pair-connect-btn" class="primary" type="submit">Подключить RelityCLI</button>
             </form>
             <div class="remote-device-status-row">
               <span id="remote-device-status" class="hint" aria-live="polite">Устройство не подключено</span>
@@ -577,7 +577,7 @@
               <summary>Настроить Cloudflare Worker</summary>
               <ol class="hint">
                 <li>Создайте ключ кнопкой ниже.</li>
-                <li><a href="https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2FNNalyx%2Fj.a.r.v.i.s.-CLI%2Ftree%2Fmain%2Fcloudflare%2Fremote" target="_blank" rel="noopener noreferrer">Разверните Worker в своём аккаунте Cloudflare</a>. После входа мастер может открыть список репозиториев. Нажмите «Clone a public repository via Git URL» и повторите выбор шаблона. Вставьте ключ в <code>JARVIS_HOST_KEY</code>.</li>
+                <li><a href="https://deploy.workers.cloudflare.com/?url=https%3A%2F%2Fgithub.com%2FNNalyx%2FRelityCLI%2Ftree%2Fmain%2Fcloudflare%2Fremote" target="_blank" rel="noopener noreferrer">Разверните Worker в своём аккаунте Cloudflare</a>. После входа мастер может открыть список репозиториев. Нажмите «Clone a public repository via Git URL» и повторите выбор шаблона. Вставьте ключ в <code>JARVIS_HOST_KEY</code>.</li>
                 <li>Вставьте адрес Worker и сохраните настройки.</li>
               </ol>
               <button type="button" id="phone-relay-generate" class="ghost">Создать ключ</button>
@@ -588,7 +588,7 @@
             <label for="phone-relay-key" class="label">Ключ Worker</label>
             <input id="phone-relay-key" class="text-input" type="password" autocomplete="off" spellcheck="false" maxlength="64">
             <label class="toggle-row" for="phone-relay-enabled">
-              <span><strong class="toggle-title">Подключаться при запуске Jarvis</strong></span>
+              <span><strong class="toggle-title">Подключаться при запуске RelityCLI</strong></span>
               <span class="toggle-switch">
                 <input id="phone-relay-enabled" type="checkbox">
                 <span class="toggle-slider"></span>
@@ -658,7 +658,7 @@
         <div class="settings-tabpanel" id="settings-updates" role="tabpanel" aria-labelledby="settings-tab-updates" tabindex="0" hidden>
           <section class="settings-panel">
             <h3>llama.cpp · Apple Silicon</h3>
-            <p class="hint">Проверка свежих официальных prerelease-сборок llama.cpp для Mac с чипом Apple. Обновление ставится в отдельную папку, а активные пресеты JARVIS переключаются на неё.</p>
+            <p class="hint">Проверка свежих официальных prerelease-сборок llama.cpp для Mac с чипом Apple. Обновление ставится в отдельную папку, а активные пресеты RelityCLI переключаются на неё.</p>
             <div id="llama-update-status" class="hint" aria-live="polite">Версия ещё не проверена.</div>
             <div class="settings-actions">
               <button id="llama-update-check-btn" type="button" class="ghost">Проверить сборку</button>
@@ -789,7 +789,7 @@
     <div class="update-modal-backdrop"></div>
     <div class="update-modal-card jarvis-surface">
       <div class="update-modal-kicker">Доступно обновление</div>
-      <div class="update-modal-title">Новая версия Jarvis CLI</div>
+      <div class="update-modal-title">Новая версия RelityCLI</div>
       <p class="hint update-modal-hint">
         На GitHub опубликована обновлённая версия приложения.
         Хотите установить её сейчас? Приложение перезапустится автоматически.
@@ -830,8 +830,8 @@
   </template>
 
   <script src="/static/vendor/highlight.min.js"></script> <!-- локально: работает офлайн -->
-  <script src="/phone-session.js?v=1ea5de13e91d5e43"></script>
-  <script src="/phone-app.js?v=1ea5de13e91d5e43"></script>
-  <script src="/static/app.js?v=1ea5de13e91d5e43"></script>
+  <script src="/phone-session.js?v=a7efd26c47610073"></script>
+  <script src="/phone-app.js?v=a7efd26c47610073"></script>
+  <script src="/static/app.js?v=a7efd26c47610073"></script>
 </body>
 </html>

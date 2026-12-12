@@ -16,7 +16,7 @@ from typing import Any, Callable, Dict, Optional
 
 try:
     from laya import Router
-except ImportError:  # Optional dependency; normal Jarvis must keep working.
+except ImportError:  # Optional dependency; normal RelityCLI must keep working.
     Router = None
 
 
@@ -73,7 +73,7 @@ class FastCommandRouter:
                     "calculate": "посчитать математическое выражение",
                     "open_site": "открыть сайт, YouTube, Google или ссылку",
                     "open_app": "открыть приложение на компьютере",
-                    "free": "свободный вопрос или другая команда, требующая Jarvis",
+                    "free": "свободный вопрос или другая команда, требующая RelityCLI",
                 },
             },
         }
@@ -249,7 +249,7 @@ class FastCommandRouter:
         lower = command.lower()
         app_name = next((name for key, name in known.items() if key in lower), None)
         if not app_name:
-            return "Не знаю это приложение. Откройте его через обычный режим Jarvis."
+            return "Не знаю это приложение. Откройте его через обычный режим RelityCLI."
         try:
             if sys.platform == "darwin":
                 subprocess.Popen(["open", "-a", app_name])
@@ -304,6 +304,6 @@ class FastCommandRouter:
         elif fallback is not None:
             answer = fallback(text)
         else:
-            answer = "Для этой команды нужен обычный режим Jarvis."
+            answer = "Для этой команды нужен обычный режим RelityCLI."
         understood = bool(answer)
         return {"intent": intent, "answer": answer, "understood": understood, "routing": result.get("routing", {})}

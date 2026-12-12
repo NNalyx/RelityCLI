@@ -51,7 +51,7 @@ let connecting = false;
 function controls() {
   send.disabled = !online || pending || (shared && (busy || !agentEnabled || (selection !== null && !loaded)));
   stop.hidden = !online || !pending;
-  input.placeholder = shared && !agentEnabled ? "Разрешите запуск агента на Mac" : shared && busy ? "Jarvis выполняет задачу…" : "Напишите Jarvis…";
+  input.placeholder = shared && !agentEnabled ? "Разрешите запуск агента на Mac" : shared && busy ? "RelityCLI выполняет задачу…" : "Напишите RelityCLI…";
 }
 
 function turn(role, text) {
@@ -107,7 +107,7 @@ function renderChatList(data) {
       spinner.className = "spinner";
       spinner.setAttribute("aria-hidden", "true");
       button.prepend(spinner);
-      button.setAttribute("aria-label", title + " · Jarvis работает");
+      button.setAttribute("aria-label", title + " · RelityCLI работает");
     }
     button.addEventListener("click", () => selectChat(id));
     return button;
@@ -223,12 +223,12 @@ function receive({ type, text, online: connected, data }) {
     if (connected === online && synced) return;
     online = connected;
     retry = 1000;
-    status.textContent = online ? "Подключено к Jarvis" : "Jarvis на Mac сейчас офлайн";
+    status.textContent = online ? "Подключено к RelityCLI" : "RelityCLI на Mac сейчас офлайн";
     if (online) {
       synced = false;
       requestSync();
       setTimeout(() => {
-        if (online && !synced) status.textContent = "Нет ответа от синхронизации. Проверьте версии Worker и Jarvis на Mac.";
+        if (online && !synced) status.textContent = "Нет ответа от синхронизации. Проверьте версии Worker и RelityCLI на Mac.";
       }, 4500);
     }
     else {
@@ -294,7 +294,7 @@ async function connect() {
       controls();
       if (code === 4002) {
         composer.hidden = true;
-        status.textContent = "Jarvis открыт в другой вкладке.";
+        status.textContent = "RelityCLI открыт в другой вкладке.";
       } else {
         reconnect();
       }

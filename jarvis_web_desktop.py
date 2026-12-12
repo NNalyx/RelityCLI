@@ -129,7 +129,7 @@ HOST = "0.0.0.0"
 LOCAL_HOST = "127.0.0.1"
 PORT = 8765
 WINDOW_ICON_PATH = os.path.join(BASE_DIR, "jarvis_window_icon.ico")
-WINDOW_TITLE = "Jarvis Desktop"
+WINDOW_TITLE = "RelityCLI"
 TITLE_MODE_AUTO = "auto"
 TITLE_MODE_MANUAL = "manual"
 TITLE_MODEL_CANDIDATES = (
@@ -320,7 +320,7 @@ def _run_system_checks() -> List[Dict[str, Any]]:
                 "solution": [
                     "Откройте Системные настройки → Конфиденциальность и безопасность → Универсальный доступ.",
                     "Нажмите замок внизу и введите пароль администратора.",
-                    "Найдите в списке терминал, Python или приложение Jarvis и включите переключатель.",
+                    "Найдите в списке терминал, Python или приложение RelityCLI и включите переключатель.",
                     "Если приложения нет — добавьте его через кнопку «+» и перезапустите.",
                 ],
             })
@@ -336,7 +336,7 @@ def _run_system_checks() -> List[Dict[str, Any]]:
                 "solution": [
                     "Откройте Системные настройки → Конфиденциальность и безопасность → Запись экрана.",
                     "Нажмите замок и введите пароль администратора.",
-                    "Включите переключатель для терминала, Python или приложения Jarvis.",
+                    "Включите переключатель для терминала, Python или приложения RelityCLI.",
                     "Перезапустите приложение — без перезапуска разрешение не применится.",
                 ],
             })
@@ -350,10 +350,9 @@ def _run_system_checks() -> List[Dict[str, Any]]:
             "severity": "warning",
             "fix_action": "env_hint",
             "solution": [
-                "Активируйте виртуальное окружение проекта:",
-                "source /Users/roma/PycharmProjects/j.a.r.v.i.s.-CLI/venv/bin/activate",
+                "Активируйте виртуальное окружение проекта.",
                 "Установите зависимость: pip install pyautogui",
-                "Перезапустите Jarvis.",
+                "Перезапустите RelityCLI.",
             ],
         })
 
@@ -530,7 +529,7 @@ class DesktopWindowAPI:
         if window is not None:
             window.toggle_fullscreen()
 
-app = FastAPI(title="Jarvis Desktop")
+app = FastAPI(title="RelityCLI")
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 app.mount("/images", StaticFiles(directory=os.path.join(BASE_DIR, "jarvis_agent_images")), name="images")
 
@@ -627,7 +626,7 @@ def _start_remote_discovery() -> bool:
 
     zc = None
     try:
-        device_name = socket.gethostname().strip() or "Jarvis"
+        device_name = socket.gethostname().strip() or "RelityCLI"
         service_host = re.sub(r"[^A-Za-z0-9-]", "-", device_name.split(".")[0]).strip("-") or "jarvis"
         local_address = _lan_address()
         zc = Zeroconf()
@@ -651,7 +650,7 @@ def _start_remote_discovery() -> bool:
             remote_zeroconf = zc
             remote_service_browser = browser
             remote_service_info = service_info
-        print(f"[Discovery] Jarvis объявлен в локальной сети как {device_name} ({local_address}:{PORT})")
+        print(f"[Discovery] RelityCLI объявлен в локальной сети как {device_name} ({local_address}:{PORT})")
         return True
     except Exception as exc:
         print(f"[Discovery] Автопоиск устройств недоступен: {exc}")
@@ -710,7 +709,7 @@ async def api_token_middleware(request, call_next):
         return JSONResponse({"detail": "Not found"}, status_code=404)
     client_host = request.client.host if request.client else ""
     if path == "/" and client_host not in {"127.0.0.1", "::1", "localhost"}:
-        return JSONResponse({"detail": "Откройте интерфейс Jarvis локально; для подключения используйте код сопряжения."}, status_code=403)
+        return JSONResponse({"detail": "Откройте интерфейс RelityCLI локально; для подключения используйте код сопряжения."}, status_code=403)
     if path == "/api/remote/pair/claim":
         return await call_next(request)
     if path.startswith("/api/") and path != "/api/health":
@@ -760,7 +759,7 @@ class PhoneRelayRequest(BaseModel):
 
 class RemotePairClaimRequest(BaseModel):
     code: str
-    client_name: str = "Jarvis"
+    client_name: str = "RelityCLI"
 
 
 class RemotePairConnectRequest(BaseModel):
@@ -1046,7 +1045,7 @@ def _on_voice_partial(text: str) -> None:
 
 def _on_voice_command(command: str) -> None:
     # Wake word может быть распознано, пока окно свернуто или находится позади
-    # другого приложения. В этот момент возвращаем Jarvis на передний план.
+    # другого приложения. В этот момент возвращаем RelityCLI на передний план.
     _bring_window_to_front()
     current = _get_voice_state()
     _update_voice_state(
@@ -1134,7 +1133,7 @@ def _on_fast_voice_command(command: str) -> None:
 
 def _start_fast_mode() -> Dict[str, Any]:
     if not fast_router.available:
-        raise RuntimeError("Laya не установлена. Выполните в окружении Jarvis: pip install laya")
+        raise RuntimeError("Laya не установлена. Выполните в окружении RelityCLI: pip install laya")
     if not _ensure_voice_initialized():
         raise RuntimeError(_get_voice_state().get("status") or "Голосовая активация недоступна")
     activator = desktop_app.voice_activator
@@ -2107,7 +2106,7 @@ def _normalize_ui_messages(
         legacy_notice = role == "system" and str(entry.get("body") or "").startswith((
             "Контекст сжат автоматически. Предыдущая переписка", "Контекст компактно сжат алгоритмически",
             "Старая история алгоритмически свёрнута.", "Контекст сжат и свёрнут в краткую выжимку.",
-            "Контекст сжат алгоритмически. Jarvis", "Токенизатор подтвердил сокращение контекста",
+            "Контекст сжат алгоритмически. RelityCLI", "Токенизатор подтвердил сокращение контекста",
         ))
         if role == "compaction" or legacy_notice:
             outcome = entry.get("outcome")
@@ -2877,7 +2876,7 @@ def _ensure_window_icon() -> Optional[str]:
 
 
 def _style_macos_titlebar(window) -> None:
-    """Keep native macOS titlebar controls while matching Jarvis's black chrome."""
+    """Keep native macOS titlebar controls while matching RelityCLI's black chrome."""
     if sys.platform != "darwin":
         return
 
@@ -2943,12 +2942,13 @@ def _set_windows_app_id() -> None:
 
 
 def _offer_macos_desktop_shortcut() -> None:
-    """Предложить создать приложение Jarvis на рабочем столе macOS."""
+    """Предложить создать приложение RelityCLI на рабочем столе macOS."""
     if not IS_MACOS:
         return
 
     desktop_dir = Path.home() / "Desktop"
-    shortcut_path = desktop_dir / "Jarvis.app"
+    shortcut_path = desktop_dir / "RelityCLI.app"
+    legacy_app_path = desktop_dir / "Jarvis.app"
     legacy_shortcut_path = desktop_dir / "Jarvis Desktop.command"
     if not desktop_dir.is_dir():
         return
@@ -2966,11 +2966,11 @@ def _offer_macos_desktop_shortcut() -> None:
     )
 
     # Если старый ярлык уже был создан, мигрируем его без повторного вопроса.
-    if not shortcut_path.exists() and not legacy_shortcut_path.exists():
+    if not any(path.exists() for path in (shortcut_path, legacy_app_path, legacy_shortcut_path)):
         dialog_script = (
-            'display dialog "Создать ярлык Jarvis на рабочем столе?\\n\\n'
+            'display dialog "Создать ярлык RelityCLI на рабочем столе?\\n\\n'
             'Он будет запускать приложение напрямую через текущий venv." '
-            'with title "Jarvis Desktop" '
+            'with title "RelityCLI" '
             'buttons {"Позже", "Создать ярлык"} '
             'default button "Создать ярлык" cancel button "Позже"'
         )
@@ -2989,13 +2989,21 @@ def _offer_macos_desktop_shortcut() -> None:
             return
 
     try:
+        if not shortcut_path.exists() and legacy_app_path.is_dir():
+            legacy_launcher = legacy_app_path / "Contents" / "MacOS" / "Jarvis"
+            if legacy_launcher.is_file() and legacy_launcher.read_text(encoding="utf-8") == launcher_contents:
+                legacy_app_path.rename(shortcut_path)
+                (shortcut_path / "Contents" / "MacOS" / "Jarvis").rename(
+                    shortcut_path / "Contents" / "MacOS" / "RelityCLI"
+                )
+
         contents_dir = shortcut_path / "Contents"
         macos_dir = contents_dir / "MacOS"
         resources_dir = contents_dir / "Resources"
         macos_dir.mkdir(parents=True, exist_ok=True)
         resources_dir.mkdir(parents=True, exist_ok=True)
 
-        launcher_path = macos_dir / "Jarvis"
+        launcher_path = macos_dir / "RelityCLI"
         launcher_path.write_text(launcher_contents, encoding="utf-8")
         launcher_path.chmod(0o755)
 
@@ -3003,9 +3011,9 @@ def _offer_macos_desktop_shortcut() -> None:
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key><string>Jarvis</string>
-    <key>CFBundleDisplayName</key><string>Jarvis</string>
-    <key>CFBundleExecutable</key><string>Jarvis</string>
+    <key>CFBundleName</key><string>RelityCLI</string>
+    <key>CFBundleDisplayName</key><string>RelityCLI</string>
+    <key>CFBundleExecutable</key><string>RelityCLI</string>
     <key>CFBundleIdentifier</key><string>com.jarvis.desktop</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleIconFile</key><string>Jarvis.icns</string>
@@ -3017,7 +3025,7 @@ def _offer_macos_desktop_shortcut() -> None:
         icon_path = resources_dir / "Jarvis.icns"
         if not icon_path.exists():
             with tempfile.TemporaryDirectory(prefix="jarvis-icon-") as temp_dir:
-                iconset_dir = Path(temp_dir) / "Jarvis.iconset"
+                iconset_dir = Path(temp_dir) / "RelityCLI.iconset"
                 iconset_dir.mkdir()
                 if os.path.isfile(WINDOW_ICON_PATH):
                     icon_image = Image.open(WINDOW_ICON_PATH).convert("RGBA")
@@ -3047,7 +3055,7 @@ def _offer_macos_desktop_shortcut() -> None:
             if "jarvis_web_desktop.py" in legacy_contents:
                 legacy_shortcut_path.unlink()
     except Exception as exc:
-        # Создание ярлыка не должно мешать обычному запуску Jarvis.
+        # Создание ярлыка не должно мешать обычному запуску RelityCLI.
         print(f"Не удалось создать ярлык на рабочем столе: {exc}", file=sys.stderr)
 
 
@@ -4167,7 +4175,7 @@ def api_benchmark(prompt: str = "Explain quantum computing in simple terms.", ma
     """Простой бенчмарк скорости генерации активного LLM-сервера.
 
     Отправляет минимальный chat-запрос и замеряет время до первого токена
-    и скорость decode. Помогает отделить проблемы Jarvis от проблем сервера.
+    и скорость decode. Помогает отделить проблемы RelityCLI от проблем сервера.
     """
     if not desktop_app.agent.check_health():
         raise HTTPException(status_code=503, detail="LLM server offline")
@@ -4633,7 +4641,7 @@ def _phone_ui_action(owner, operation, args, agent_enabled):
             raise HTTPException(404, "Доступны изменения последнего цикла")
         return review
     if not agent_enabled:
-        raise HTTPException(403, "Разрешите управление агентом с телефона в настройках Jarvis на Mac.")
+        raise HTTPException(403, "Разрешите управление агентом с телефона в настройках RelityCLI на Mac.")
     if operation in {"stop", "answer"}:
         with active_stream_lock:
             bridge = active_stream_bridge
@@ -4649,7 +4657,7 @@ def _phone_ui_action(owner, operation, args, agent_enabled):
         return {"ok": True}
     with active_stream_lock:
         if active_stream_bridge is not None:
-            raise HTTPException(409, "Jarvis уже выполняет задачу.")
+            raise HTTPException(409, "RelityCLI уже выполняет задачу.")
     if operation == "start":
         run_id = uuid.uuid4().hex
         response = _chat_stream(ChatRequest(message=args.get("message") or "", images=args.get("images") or [],
@@ -4739,7 +4747,7 @@ def api_phone_chat_updates(request: Request, chat_id: Optional[str] = None, revi
 def _require_local_phone_settings(request: Request) -> None:
     loopback = {"127.0.0.1", "::1", "localhost"}
     if not request.client or request.client.host not in loopback or request.url.hostname not in loopback:
-        raise HTTPException(status_code=403, detail="Настройте доступ с телефона в окне Jarvis на Mac.")
+        raise HTTPException(status_code=403, detail="Настройте доступ с телефона в окне RelityCLI на Mac.")
 
 
 @app.get("/api/settings/phone-relay")
@@ -4973,7 +4981,7 @@ def api_remote_discovery():
             "ok": True,
             "available": False,
             "devices": [],
-            "message": "Автопоиск недоступен. Установите зависимости Jarvis или введите адрес вручную.",
+            "message": "Автопоиск недоступен. Установите зависимости RelityCLI или введите адрес вручную.",
         }
     with remote_discovery_lock:
         has_devices = bool(remote_discovered_devices)
@@ -5082,7 +5090,7 @@ def api_remote_pair_claim(request: RemotePairClaimRequest, http_request: Request
             raise HTTPException(status_code=403, detail="Код неверный или срок его действия истёк.")
         token = secrets.token_urlsafe(32)
         peer_id = uuid.uuid4().hex
-        remote_peer_tokens[token] = {"peer_id": peer_id, "name": str(request.client_name or "Jarvis")[:80]}
+        remote_peer_tokens[token] = {"peer_id": peer_id, "name": str(request.client_name or "RelityCLI")[:80]}
         remote_pair_code = ""
         remote_pair_expires = 0.0
     return {"ok": True, "token": token, "device_name": socket.gethostname()}
@@ -5093,7 +5101,7 @@ def api_remote_pair_connect(request: RemotePairConnectRequest):
     global remote_connection
     host = str(request.host or "").strip().rstrip("/")
     if not host:
-        raise HTTPException(status_code=400, detail="Укажите адрес Jarvis-хозяина.")
+        raise HTTPException(status_code=400, detail="Укажите адрес RelityCLI-хозяина.")
     if not host.startswith(("http://", "https://")):
         host = f"http://{host}"
     try:
@@ -5110,7 +5118,7 @@ def api_remote_pair_connect(request: RemotePairConnectRequest):
     remote_connection = {
         "host": host,
         "token": payload["token"],
-        "device_name": payload.get("device_name", "Jarvis"),
+        "device_name": payload.get("device_name", "RelityCLI"),
     }
     return {"ok": True, "device_name": remote_connection["device_name"]}
 
@@ -5126,7 +5134,7 @@ def api_remote_state():
         "connected": bool(connection),
         "device_name": connection.get("device_name", "") if connection else "",
         "host": connection.get("host", "") if connection else "",
-        "paired_clients": [peer.get("name", "Jarvis") for peer in remote_peer_tokens.values()],
+        "paired_clients": [peer.get("name", "RelityCLI") for peer in remote_peer_tokens.values()],
         "pair_code_active": has_code,
         "pair_code_expires_in": expires_in,
     }
@@ -5226,7 +5234,7 @@ def api_remote_user_response(request: RemoteProxyRequest):
         )
         return JSONResponse(response.json(), status_code=response.status_code)
     except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Не удалось передать ответ Jarvis: {exc}") from exc
+        raise HTTPException(status_code=502, detail=f"Не удалось передать ответ RelityCLI: {exc}") from exc
 
 
 def _proxy_change_request(method, path, payload=None):
@@ -5484,7 +5492,7 @@ def _chat_stream(request: ChatRequest, http_request: Optional[Request] = None, *
         remote_key = (remote_peer_id, client_chat_id)
         target_chat_id = remote_chat_ids.get(remote_key)
         if not target_chat_id:
-            record = _create_chat_record(f"Удалённая сессия · {remote_peer_tokens.get(http_request.headers.get('X-API-Token', ''), {}).get('name', 'Jarvis')}")
+            record = _create_chat_record(f"Удалённая сессия · {remote_peer_tokens.get(http_request.headers.get('X-API-Token', ''), {}).get('name', 'RelityCLI')}")
             target_chat_id = record["id"]
             remote_chat_ids[remote_key] = target_chat_id
     message = request.message.strip()
@@ -5526,7 +5534,7 @@ def _chat_stream(request: ChatRequest, http_request: Optional[Request] = None, *
             "connection": connection,
             "definitions": host_tools + list(local_internal.values()),
             "context": (
-                f"Execution target: paired device {catalog.get('device_name') or connection.get('device_name', 'Jarvis')} "
+                f"Execution target: paired device {catalog.get('device_name') or connection.get('device_name', 'RelityCLI')} "
                 f"running {catalog.get('platform', 'another operating system')}. System commands, "
                 f"processes, apps, screenshots, and desktop controls run there; its home directory is "
                 f"{catalog.get('home') or 'unknown'}. Code and file tools, Python snippets, memory, "
@@ -5555,7 +5563,7 @@ def _chat_stream(request: ChatRequest, http_request: Optional[Request] = None, *
                 while len(phone_streams) > 4:
                     phone_streams.pop(next(iter(phone_streams)))
                 if active_stream_bridge is not None:
-                    bridge.push("error", message="Jarvis уже выполняет задачу.")
+                    bridge.push("error", message="RelityCLI уже выполняет задачу.")
                     bridge.push("done")
                     return
                 active_stream_bridge = bridge
@@ -6132,7 +6140,7 @@ def main():
     backend_thread = threading.Thread(target=run_backend, daemon=True)
     backend_thread.start()
     url = f"http://{LOCAL_HOST}:{PORT}"
-    print(f"[Startup] Ожидаю сервер Jarvis на {url}…")
+    print(f"[Startup] Ожидаю сервер RelityCLI на {url}…")
     ready_deadline = time.monotonic() + 10.0
     backend_ready = False
     while time.monotonic() < ready_deadline and backend_thread.is_alive():
@@ -6147,7 +6155,7 @@ def main():
 
     if not backend_ready:
         raise RuntimeError(
-            f"Веб-сервер Jarvis не запустился на порту {PORT}. "
+            f"Веб-сервер RelityCLI не запустился на порту {PORT}. "
             "Проверьте, не занят ли порт другим процессом."
         )
     print(f"[Startup] Сервер готов, открываю интерфейс: {url}")

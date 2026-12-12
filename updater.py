@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Updater helper for Jarvis CLI.
+"""Updater helper for RelityCLI.
 
 Waits for the parent process to exit, then restarts the application.
 This script is launched by jarvis_web_desktop.py after pulling updates

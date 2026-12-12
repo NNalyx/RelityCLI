@@ -1,4 +1,4 @@
-#define AppName "Jarvis Desktop"
+#define AppName "RelityCLI"
 #define AppVersion "1.0.7"
 #define PayloadDir AddBackslash(SourcePath) + "payload"
 
@@ -7,11 +7,11 @@ AppId={{B31245D1-93F3-4B4B-A6D2-143459A1F6E1}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppPublisher=NNalyx
-DefaultDirName={localappdata}\Programs\Jarvis
-DefaultGroupName=Jarvis
+DefaultDirName={localappdata}\Programs\RelityCLI
+DefaultGroupName=RelityCLI
 UninstallDisplayIcon={app}\jarvis_window_icon.ico
 OutputDir=output
-OutputBaseFilename=Jarvis-Setup-Windows-x64
+OutputBaseFilename=RelityCLI-Setup-Windows-x64
 ArchitecturesInstallIn64BitMode=x64
 PrivilegesRequired=lowest
 WizardStyle=modern
@@ -34,6 +34,8 @@ Name: "desktopicon"; Description: "Создать ярлык на рабочем
 Name: "{app}\jarvis_agent_images"
 
 [InstallDelete]
+Type: files; Name: "{autodesktop}\Jarvis Desktop.lnk"
+Type: files; Name: "{userprograms}\Jarvis\Jarvis Desktop.lnk"
 Type: filesandordirs; Name: "{app}\.git"
 
 [Files]
@@ -44,11 +46,11 @@ Source: "prerequisites\git-installer.exe"; DestDir: "{tmp}"; Flags: deleteafteri
 Source: "prerequisites\webview2-installer.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall
 
 [Icons]
-Name: "{group}\Jarvis Desktop"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\jarvis_windows_launcher.pyw"""; WorkingDir: "{app}"; IconFilename: "{app}\jarvis_window_icon.ico"
-Name: "{autodesktop}\Jarvis Desktop"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\jarvis_windows_launcher.pyw"""; WorkingDir: "{app}"; IconFilename: "{app}\jarvis_window_icon.ico"; Tasks: desktopicon
+Name: "{group}\RelityCLI"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\jarvis_windows_launcher.pyw"""; WorkingDir: "{app}"; IconFilename: "{app}\jarvis_window_icon.ico"
+Name: "{autodesktop}\RelityCLI"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\jarvis_windows_launcher.pyw"""; WorkingDir: "{app}"; IconFilename: "{app}\jarvis_window_icon.ico"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\jarvis_windows_launcher.pyw"""; WorkingDir: "{app}"; Description: "Запустить Jarvis Desktop"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\jarvis_windows_launcher.pyw"""; WorkingDir: "{app}"; Description: "Запустить RelityCLI"; Flags: postinstall nowait skipifsilent
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\Git"
@@ -117,14 +119,14 @@ begin
     if not FileExists(PythonwExe) and FileExists(VersionedPythonwExe) then
       FileCopy(VersionedPythonwExe, PythonwExe, False);
     if not FileExists(PythonExe) or not FileExists(PythonwExe) then
-      RaiseException('Python установился не полностью: не найден python.exe или pythonw.exe в ' + ExpandConstant('{app}\python') + '. Удалите папку Jarvis и запустите установщик снова.');
+      RaiseException('Python установился не полностью: не найден python.exe или pythonw.exe в ' + ExpandConstant('{app}\python') + '. Удалите папку RelityCLI и запустите установщик снова.');
 
     WizardForm.StatusLabel.Caption := 'Устанавливаем PyTorch CPU…';
     if not RunHidden(PythonExe, '-m pip install --disable-pip-version-check torch torchaudio --index-url https://download.pytorch.org/whl/cpu', ExpandConstant('{app}'), ErrorText) then
       RaiseException(ErrorText + #13#10 + 'Не удалось установить PyTorch. Проверьте подключение к интернету и запустите установщик ещё раз.');
 
-    WizardForm.StatusLabel.Caption := 'Загружаем компоненты Jarvis. Это может занять несколько минут…';
+    WizardForm.StatusLabel.Caption := 'Загружаем компоненты RelityCLI. Это может занять несколько минут…';
     if not RunHidden(PythonExe, '-m pip install --disable-pip-version-check -r "' + ExpandConstant('{app}\requirements-windows.txt') + '"', ExpandConstant('{app}'), ErrorText) then
-      RaiseException(ErrorText + #13#10 + 'Не удалось установить зависимости Jarvis. Проверьте подключение к интернету и запустите установщик ещё раз.');
+      RaiseException(ErrorText + #13#10 + 'Не удалось установить зависимости RelityCLI. Проверьте подключение к интернету и запустите установщик ещё раз.');
   end;
 end;

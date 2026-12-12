@@ -1337,7 +1337,7 @@ async function installLlamaServerUpdate() {
     const response = await fetch("/api/llama/update/apply", { method: "POST" });
     const data = await response.json();
     if (!response.ok || !data.ok) throw new Error(data.detail || "Установка не удалась");
-    statusNode.textContent = data.message || `${data.latest_version} установлена. Перезапустите JARVIS.`;
+    statusNode.textContent = data.message || `${data.latest_version} установлена. Перезапустите RelityCLI.`;
     installButton.classList.add("hidden");
   } catch (error) {
     statusNode.textContent = error.message || "Не удалось установить сборку llama.cpp.";
@@ -2644,7 +2644,7 @@ function createMessage(role, body = "", options = {}) {
   article.dataset.images = JSON.stringify(images);
   roleNode.textContent =
     role === "user" ? "" :
-    role === "assistant" ? "Jarvis" :
+    role === "assistant" ? "RelityCLI" :
     role === "thinking" ? "" :
     role === "tool" ? "" :
     "System";
@@ -5742,7 +5742,7 @@ async function startClientModeWithoutModel() {
   clientModeWithoutModel = true;
   try {
     if (startupSubtitle) startupSubtitle.textContent = "Запускаю режим клиентского устройства…";
-    loadingStatusText.textContent = "Готовлю Jarvis без локальной модели…";
+    loadingStatusText.textContent = "Готовлю RelityCLI без локальной модели…";
     await loadModels();
     await loadAsrBackends();
     await loadChats();
@@ -6345,7 +6345,7 @@ async function sendMessage(event) {
   await syncPhoneChats();
   if (phoneBusyChat) return;
   if (phoneMode && !window.JarvisPhone.canRun()) {
-    setLiveStatus("Разрешите запуск агента с телефона в настройках Jarvis на Mac.", false);
+    setLiveStatus("Разрешите запуск агента с телефона в настройках RelityCLI на Mac.", false);
     return;
   }
   const message = messageInput.value.trim();
@@ -6356,7 +6356,7 @@ async function sendMessage(event) {
     return;
   }
   if (clientModeWithoutModel && executionTargetSelect?.value !== "remote") {
-    addMessage("system", "Сначала подключите компьютер-хозяин в Настройки → Другие устройства Jarvis или выберите удалённое устройство.");
+    addMessage("system", "Сначала подключите компьютер-хозяин в Настройки → Другие устройства RelityCLI или выберите удалённое устройство.");
     return;
   }
 
@@ -6608,26 +6608,26 @@ async function refreshRemoteState() {
         executionTargetSelect.insertBefore(option, addOption || null);
       }
       const option = [...executionTargetSelect.options].find((entry) => entry.value === "remote");
-      if (option) option.textContent = data.device_name || "Подключённый Jarvis";
+      if (option) option.textContent = data.device_name || "Подключённый RelityCLI";
       const hostClients = Array.isArray(data.paired_clients) && data.paired_clients.length
-        ? ` · Подключены к этому Jarvis: ${data.paired_clients.join(", ")}` : "";
+        ? ` · Подключены к этому RelityCLI: ${data.paired_clients.join(", ")}` : "";
       if (remoteDeviceStatus) remoteDeviceStatus.textContent = clientModeWithoutModel
-        ? `Подключено к ${data.device_name || "Jarvis"}. Можно использовать его модель и инструменты.${hostClients}`
-        : `Подключено к ${data.device_name || "Jarvis"}. Файлы и модель остаются здесь, команды и управление рабочим столом выполняются на выбранном устройстве.${hostClients}`;
+        ? `Подключено к ${data.device_name || "RelityCLI"}. Можно использовать его модель и инструменты.${hostClients}`
+        : `Подключено к ${data.device_name || "RelityCLI"}. Файлы и модель остаются здесь, команды и управление рабочим столом выполняются на выбранном устройстве.${hostClients}`;
       remotePairDisconnectBtn?.classList.remove("hidden");
     } else {
       remoteOption?.remove();
       if (executionTargetSelect?.value === "remote") executionTargetSelect.value = "local";
       if (remoteDeviceStatus) {
         remoteDeviceStatus.textContent = data.paired_clients?.length
-          ? `К этому Jarvis подключены: ${data.paired_clients.join(", ")}`
+          ? `К этому RelityCLI подключены: ${data.paired_clients.join(", ")}`
           : "Устройство не подключено";
       }
       remotePairDisconnectBtn?.classList.add("hidden");
     }
     if (executionTargetStatus) {
       executionTargetStatus.textContent = executionTargetSelect?.value === "remote"
-        ? `Удалённо · ${data.device_name || "Jarvis"}`
+        ? `Удалённо · ${data.device_name || "RelityCLI"}`
         : (clientModeWithoutModel
           ? "Нет локальной модели · подключитесь к хозяину"
           : "Локальная модель");
@@ -6663,7 +6663,7 @@ async function refreshRemoteDevices() {
     remoteDiscoveryRefreshBtn.disabled = true;
     remoteDiscoveryRefreshBtn.textContent = "Ищу…";
   }
-  remoteDiscoveryStatus.textContent = "Ищу Jarvis в локальной сети…";
+  remoteDiscoveryStatus.textContent = "Ищу RelityCLI в локальной сети…";
   try {
     const response = await fetch("/api/remote/discovery", { cache: "no-store" });
     const data = await response.json();
@@ -6675,7 +6675,7 @@ async function refreshRemoteDevices() {
     }
     const devices = Array.isArray(data.devices) ? data.devices : [];
     if (!devices.length) {
-      remoteDiscoveryStatus.textContent = "Jarvis не найден. Проверьте, что оба устройства в одной сети, затем попробуйте снова.";
+      remoteDiscoveryStatus.textContent = "RelityCLI не найден. Проверьте, что оба устройства в одной сети, затем попробуйте снова.";
       return;
     }
     remoteDiscoveryStatus.textContent = `Найдено устройств: ${devices.length}. Выберите компьютер-хозяин:`;
@@ -6685,7 +6685,7 @@ async function refreshRemoteDevices() {
       button.className = "remote-discovery-device";
       button.classList.toggle("is-selected", remotePairHostInput?.value === device.host);
       const name = document.createElement("strong");
-      name.textContent = device.name || "Jarvis";
+      name.textContent = device.name || "RelityCLI";
       const address = document.createElement("span");
       address.textContent = `${device.address}:${device.port}`;
       button.append(name, address);
@@ -6693,7 +6693,7 @@ async function refreshRemoteDevices() {
         if (remotePairHostInput) remotePairHostInput.value = device.host || "";
         remoteDiscoveryList.querySelectorAll(".remote-discovery-device").forEach((item) => item.classList.remove("is-selected"));
         button.classList.add("is-selected");
-        if (remoteDeviceStatus) remoteDeviceStatus.textContent = `Выбрано ${device.name || "Jarvis"}. Введите код, показанный на этом устройстве.`;
+        if (remoteDeviceStatus) remoteDeviceStatus.textContent = `Выбрано ${device.name || "RelityCLI"}. Введите код, показанный на этом устройстве.`;
       });
       remoteDiscoveryList.appendChild(button);
     });
@@ -6726,7 +6726,7 @@ function renderBraveSearchSettings(settings) {
     : "Вставьте ключ Brave Search";
   braveSearchClearBtn.classList.toggle("hidden", !settings.configured);
   braveSearchStatus.textContent = settings.enabled
-    ? "Brave включён. Если он недоступен, Jarvis использует другие поисковики."
+    ? "Brave включён. Если он недоступен, RelityCLI использует другие поисковики."
     : "Brave выключен.";
 }
 
@@ -7016,7 +7016,7 @@ if (executionTargetSelect) {
     if (executionTargetStatus) {
       const option = executionTargetSelect.selectedOptions[0];
       executionTargetStatus.textContent = executionTargetSelect.value === "remote"
-        ? `Удалённо · ${option?.textContent || "Jarvis"}`
+        ? `Удалённо · ${option?.textContent || "RelityCLI"}`
         : (clientModeWithoutModel
           ? "Нет локальной модели · подключитесь к хозяину"
           : "Локальная модель");
@@ -7057,7 +7057,7 @@ if (remotePairStartBtn) {
       remotePairCountdownTimer = setInterval(tick, 1000);
     } catch (error) {
       const message = error.name === "AbortError"
-        ? "Не дождался ответа Jarvis. Проверьте, что приложение запущено, затем попробуйте снова."
+        ? "Не дождался ответа RelityCLI. Проверьте, что приложение запущено, затем попробуйте снова."
         : error.message;
       if (remoteDeviceStatus) remoteDeviceStatus.textContent = message;
     } finally {
@@ -7095,7 +7095,7 @@ if (remotePairConnectForm) {
       if (remoteDeviceStatus) remoteDeviceStatus.textContent = error.message;
     } finally {
       remotePairConnectBtn.disabled = false;
-      remotePairConnectBtn.textContent = "Подключить Jarvis";
+      remotePairConnectBtn.textContent = "Подключить RelityCLI";
     }
   });
 }
@@ -7322,7 +7322,7 @@ async function startUsualMode(status) {
   renderPresetCards();
   renderToolsList();
   setLoadingMode("launch");
-  if (startupSubtitle) startupSubtitle.textContent = "Выберите модель и запустите Jarvis";
+  if (startupSubtitle) startupSubtitle.textContent = "Выберите модель и запустите RelityCLI";
   checkLlamaServerUpdate();
   const isOnline = await refreshHealth();
   if (isOnline) {
@@ -7347,7 +7347,7 @@ if (modelBootBackBtn) {
     modelBootScreen?.classList.remove("is-error", "is-ready");
     loadingScreen?.classList.remove("is-model-booting");
     if (loadingStartBtn) loadingStartBtn.disabled = false;
-    if (loadingStatusText) loadingStatusText.textContent = "Выберите модель и запустите Jarvis.";
+    if (loadingStatusText) loadingStatusText.textContent = "Выберите модель и запустите RelityCLI.";
   });
 }
 
@@ -7434,7 +7434,7 @@ async function initApp() {
     return;
   }
   try {
-    if (startupSubtitle) startupSubtitle.textContent = "Запускаю рабочее пространство Jarvis…";
+    if (startupSubtitle) startupSubtitle.textContent = "Запускаю рабочее пространство RelityCLI…";
     if (loadingStatusText) loadingStatusText.textContent = "Читаю настройки и ищу пресеты…";
     const status = await loadConfigStatus();
     fillPresetSetupDefaults(status);
@@ -7445,7 +7445,7 @@ async function initApp() {
     loadingScreen?.classList.remove("hidden");
     document.querySelector(".shell")?.classList.add("hidden");
     setLoadingMode(configCache?.needs_setup ? "setup" : "launch");
-    if (startupSubtitle) startupSubtitle.textContent = "Не удалось подготовить Jarvis";
+    if (startupSubtitle) startupSubtitle.textContent = "Не удалось подготовить RelityCLI";
     loadingStatusText.textContent = `Ошибка инициализации: ${error.message}`;
   }
 }

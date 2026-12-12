@@ -1,4 +1,4 @@
-# Agent Notes for Jarvis Desktop
+# Agent Notes for RelityCLI
 
 ## Project Layout
 

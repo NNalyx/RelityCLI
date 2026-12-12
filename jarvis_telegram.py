@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Jarvis Telegram Bot Integration — Синхронная интеграция с Telegram
+RelityCLI Telegram Bot Integration — Синхронная интеграция с Telegram
 
 Использует библиотеку pyTelegramBotAPI (telebot) для:
 • Приёма сообщений от пользователя
-• Отправки ответов от Jarvis
+• Отправки ответов от RelityCLI
 • Верификации хозяина по коду подтверждения
 • Команды /reset_tg для сброса токена
 """
@@ -81,7 +81,7 @@ class Colors:
 
 class TelegramBotManager:
     """
-    Менеджер Telegram бота для Jarvis
+    Менеджер Telegram бота для RelityCLI
     
     Хранит:
     - bot_token: токен бота от BotFather
@@ -199,7 +199,7 @@ class TelegramBotManager:
         print(f"{Colors.CYAN}{'='*60}{Colors.RESET}")
         print(f"\n{Colors.WHITE}Откройте диалог с ботом @{self.bot.get_me().username} и отправьте:{Colors.RESET}")
         print(f"\n  {Colors.BRIGHT_GREEN}█{Colors.BRIGHT_YELLOW}█{Colors.BRIGHT_GREEN}█{Colors.RESET} {Colors.BOLD}{self.verification_code}{Colors.RESET} {Colors.BRIGHT_YELLOW}█{Colors.BRIGHT_GREEN}█{Colors.BRIGHT_YELLOW}█{Colors.RESET}")
-        print(f"\n{Colors.DIM}Это подтвердит что вы владелец бота и Jarvis.{Colors.RESET}")
+        print(f"\n{Colors.DIM}Это подтвердит что вы владелец бота и RelityCLI.{Colors.RESET}")
         print(f"{Colors.CYAN}{'='*60}{Colors.RESET}\n")
         
         return self.verification_code
@@ -215,7 +215,7 @@ class TelegramBotManager:
     
     def set_status_callback(self, callback: Callable[[], str]):
         """
-        Установить колбэк для получения статуса Jarvis
+        Установить колбэк для получения статуса RelityCLI
         
         Args:
             callback: Функция() -> status_text
@@ -237,12 +237,12 @@ class TelegramBotManager:
             if text == "/start":
                 if self.is_verified and from_id == self.host_id:
                     self.bot.reply_to(message, 
-                        f"✅ Jarvis онлайн!\n\n"
+                        f"✅ RelityCLI онлайн!\n\n"
                         f"Хозяин: {from_username}\n"
                         f"Отправляйте сообщения для обработки.")
                 else:
                     self.bot.reply_to(message,
-                        f"🔐 Jarvis ожидает верификации.\n\n"
+                        f"🔐 RelityCLI ожидает верификации.\n\n"
                         f"Отправьте код: `{self.verification_code}`")
                 return
             
@@ -252,7 +252,7 @@ class TelegramBotManager:
                     self.clear_credentials()
                     self.bot.reply_to(message,
                         "🗑️ Учётные данные Telegram удалены.\n\n"
-                        "Перезапустите Jarvis для повторной настройки.")
+                        "Перезапустите RelityCLI для повторной настройки.")
                 else:
                     self.bot.reply_to(message, "⛔ Доступ запрещён.")
                 return
@@ -263,7 +263,7 @@ class TelegramBotManager:
                     status = self._status_callback()
                     self.bot.reply_to(message, f"📊 {status}")
                 else:
-                    self.bot.reply_to(message, "📊 Jarvis онлайн")
+                    self.bot.reply_to(message, "📊 RelityCLI онлайн")
                 return
             
             # Верификация по коду
@@ -276,9 +276,9 @@ class TelegramBotManager:
                     self.bot.reply_to(message,
                         f"✅ **ВЕРИФИКАЦИЯ УСПЕШНА!**\n\n"
                         f"Ваш ID: `{from_id}`\n"
-                        f"Теперь вы можете управлять Jarvis.\n\n"
+                        f"Теперь вы можете управлять RelityCLI.\n\n"
                         f"Команды:\n"
-                        f"/status — статус Jarvis\n"
+                        f"/status — статус RelityCLI\n"
                         f"/reset_tg — отвязать бота\n\n"
                         f"Отправляйте любые сообщения для обработки.")
                     
@@ -287,12 +287,12 @@ class TelegramBotManager:
                     self.bot.reply_to(message,
                         f"❌ Неверный код.\n\n"
                         f"Ожидается: `{self.verification_code}`\n"
-                        f"Попробуйте ещё раз или перезапустите Jarvis.")
+                        f"Попробуйте ещё раз или перезапустите RelityCLI.")
                 return
             
             # Проверка хозяина
             if from_id != self.host_id:
-                self.bot.reply_to(message, "⛔ Доступ запрещён. Только хозяин может управлять Jarvis.")
+                self.bot.reply_to(message, "⛔ Доступ запрещён. Только хозяин может управлять RelityCLI.")
                 return
             
             # Обработка сообщения от хозяина

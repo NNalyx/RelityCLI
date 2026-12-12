@@ -56,7 +56,7 @@ class UI:
         """Вывести красивый баннер"""
         banner = f"""
 {Colors.BRIGHT_CYAN}╔══════════════════════════════════════════════════════════════════════╗
-║{Colors.BRIGHT_WHITE}  ✦ Jarvis AI Assistant ▼ {Colors.DIM}— Ваш персональный агент{Colors.BRIGHT_CYAN}                    ║
+║{Colors.BRIGHT_WHITE}  ✦ RelityCLI Assistant ▼ {Colors.DIM}— Ваш персональный агент{Colors.BRIGHT_CYAN}                    ║
 ║  {Colors.DIM}Локальный AI • Поиск • Управление ПК • Файлы • Скриншоты{Colors.BRIGHT_CYAN}            ║
 ╚══════════════════════════════════════════════════════════════════════╝{Colors.RESET}
 """
@@ -351,7 +351,7 @@ class UI:
             lines = UI.wrap_and_format_text(content, UI.WIDTH - 4)
             print(f"\n{UI.ASSISTANT_COLOR}╭─{'─' * 40}╮{Colors.RESET}")
             print(
-                f"{UI.ASSISTANT_COLOR}│{Colors.BOLD} ▼ Jarvis{Colors.RESET}{UI.ASSISTANT_COLOR}{' ' * (40 - 12)}│{Colors.RESET}")
+                f"{UI.ASSISTANT_COLOR}│{Colors.BOLD} ▼ RelityCLI{Colors.RESET}{UI.ASSISTANT_COLOR}{' ' * (40 - 15)}│{Colors.RESET}")
             print(f"{UI.ASSISTANT_COLOR}╰─{'─' * 40}╯{Colors.RESET}")
 
             for wrapped_line in lines:
@@ -732,7 +732,7 @@ class UI:
     def print_error(message: str):
         """Вывод ошибки"""
         print(f"\n{UI.ERROR_COLOR}╭─{'─' * 40}╮{Colors.RESET}")
-        print(f"{UI.ERROR_COLOR}│{Colors.BOLD} ⚠ Ошибка{Colors.RESET}{UI.ERROR_COLOR}{' ' * (40 - 12)}│{Colors.RESET}")
+        print(f"{UI.ERROR_COLOR}│{Colors.BOLD} ⚠ Ошибка{Colors.RESET}{UI.ERROR_COLOR}{' ' * (40 - 15)}│{Colors.RESET}")
         print(f"{UI.ERROR_COLOR}╰─{'─' * 40}╯{Colors.RESET}")
         wrapped = UI.wrap_text(message, UI.WIDTH - 4)
         for line in wrapped:
@@ -1478,7 +1478,7 @@ class UI:
    {Colors.DIM}→ Uses UI Automation instead of screenshots when possible{Colors.RESET}
 
 {Colors.BRIGHT_MAGENTA}17. manage_memory(operation, content){Colors.RESET}
-   Manage Jarvis long-term memory
+   Manage RelityCLI long-term memory
    Examples:
    - Search: manage_memory(operation="search", content="query")
    - Read: manage_memory(operation="read")
@@ -1515,14 +1515,14 @@ class UI:
 
 {Colors.BOLD}🧠 Memory:{Colors.RESET}
   Command {Colors.BRIGHT_CYAN}/memory{Colors.RESET} shows memory contents.
-  Jarvis remembers information between sessions.
+  RelityCLI remembers information between sessions.
 """
         print(tools_info)
 
     @staticmethod
-    def print_loading_animation(message: str = "Jarvis генерирует ответ", stop_event: Optional[Any] = None):
+    def print_loading_animation(message: str = "RelityCLI генерирует ответ", stop_event: Optional[Any] = None):
         """
-        Красивая пульсирующая анимация загрузки в стиле Jarvis.
+        Красивая пульсирующая анимация загрузки в стиле RelityCLI.
         Статичная (не скачет по экрану), с плавной пульсацией.
 
         DEPRECATED: используется AnimationManager вместо этого.
@@ -1548,7 +1548,7 @@ class UI:
             # Вращение кольца
             ring_char = ring_frames[i % len(ring_frames)]
 
-            # Формируем красивую строку в стиле Jarvis (без прогресс-бара)
+            # Формируем красивую строку в стиле RelityCLI (без прогресс-бара)
             line = (
                 f"{Colors.BRIGHT_CYAN}[{ring_char}]{Colors.RESET} "
                 f"{Colors.BRIGHT_MAGENTA}{pulse_char}{Colors.RESET} "
@@ -1584,7 +1584,7 @@ class UI:
             ring_char = ring_frames[i % len(ring_frames)]
             pulse_char = pulse_frames[i % len(pulse_frames)]
             sys.stdout.write(
-                f"\r{Colors.BRIGHT_CYAN}[{ring_char}]{Colors.RESET} {Colors.BRIGHT_MAGENTA}{pulse_char} Jarvis думает...{Colors.RESET}   ")
+                f"\r{Colors.BRIGHT_CYAN}[{ring_char}]{Colors.RESET} {Colors.BRIGHT_MAGENTA}{pulse_char} RelityCLI думает...{Colors.RESET}   ")
             sys.stdout.flush()
             time.sleep(0.1)
         sys.stdout.write('\r' + ' ' * 50 + '\r')

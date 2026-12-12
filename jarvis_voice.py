@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Модуль голосовой активации для Jarvis
-- Кастомная запись wake word "джарвис" пользователем
+Модуль голосовой активации для RelityCLI
+- Кастомная запись пользовательской фразы активации
 - Сравнение через MFCC + косинусная схожесть
 - Silero STT для распознавания команд
 """
@@ -74,7 +74,7 @@ VOSK_LARGE_MODEL_PATH = os.path.join(_BASE_DIR, "models", "vosk-model-ru-0.42")
 GIGAAM_TRANSCRIPTION_BACKEND_KEY = "gigaam"
 GIGAAM_MODEL_PATH = os.path.join(_BASE_DIR, "models", "GigaAM-Multilingual-ctc")
 DEFAULT_TRANSCRIPTION_BACKEND_KEY = GIGAAM_TRANSCRIPTION_BACKEND_KEY
-# Compatibility alias used by older Jarvis API code.
+# Compatibility alias used by older RelityCLI API code.
 LARGE_VOSK_TRANSCRIPTION_BACKEND_KEY = GIGAAM_TRANSCRIPTION_BACKEND_KEY
 LEGACY_FASTER_WHISPER_TRANSCRIPTION_BACKEND_KEY = "faster_whisper"
 LEGACY_QWEN_TRANSCRIPTION_BACKEND_KEY = "qwen3_asr"
@@ -389,7 +389,7 @@ class VoiceProfile:
 # ─────────────────────────────────────────────────────────────────────────────
 class VoiceActivator:
     """
-    Голосовая активация Jarvis.
+    Голосовая активация RelityCLI.
 
     Фразы сегментируются по паузам, а wake word и команды распознаются GigaAM.
     """
@@ -1348,7 +1348,7 @@ def record_voice_message(
 # Точка входа для тестирования
 # ─────────────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
-    print("🎤 Тестирование голосовой активации Jarvis (GigaAM)\n")
+    print("🎤 Тестирование голосовой активации RelityCLI (GigaAM)\n")
     print(f"Wake word: '{WAKE_WORD}'\n")
 
     activator = VoiceActivator()

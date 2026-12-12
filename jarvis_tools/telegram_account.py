@@ -147,7 +147,7 @@ class TelegramAccountManager:
                     session,
                     int(api_id),
                     api_hash,
-                    device_model="Jarvis Desktop",
+                    device_model="RelityCLI",
                     app_version="1.0",
                     lang_code="ru",
                 )
@@ -181,7 +181,7 @@ class TelegramAccountManager:
                 session,
                 int(api_id),
                 api_hash,
-                device_model="Jarvis Desktop",
+                device_model="RelityCLI",
                 app_version="1.0",
                 lang_code="ru",
             )

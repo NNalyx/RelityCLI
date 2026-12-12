@@ -1,13 +1,13 @@
 """Поиск Google через реальный установленный Chrome пользователя.
 
 Модуль запускает бинарный `/Applications/Google Chrome.app` (а не бандловый Chromium),
-используя постоянный профиль Jarvis: `~/Library/Application Support/Jarvis/ChromeProfile`.
+используя постоянный профиль RelityCLI: `~/Library/Application Support/RelityCLI/ChromeProfile`.
 
 Почему так, а не как в старом `_search_with_google_playwright`:
   - свежий headless-профиль без cookies/history — первый признак автоматизации для Google;
   - подмена user-agent и удаление navigator.webdriver сами по себе легко детектируются.
 Постоянный профиль копит consent-cookie, историю и trust-сигналы и со временем выглядит
-как живой браузер пользователя. Jarvis использует отдельный user_data_dir, поэтому его запуск
+как живой браузер пользователя. RelityCLI использует отдельный user_data_dir, поэтому его запуск
 не мешает открытому обычному Chrome (профили не конфликтуют).
 
 Важное ограничение: если исходящий IP самой сети помечен Google как датацентр/VPN, страница
@@ -16,7 +16,7 @@
 
 Режимы подключения (по приоритету):
   1) CDP к живому Chrome пользователя — `open_user_chrome_with_debugging()`, самый высокий траст;
-  2) автономный запуск постоянного профиля Jarvis (`launch_persistent_context(channel="chrome")`).
+  2) автономный запуск постоянного профиля RelityCLI (`launch_persistent_context(channel="chrome")`).
 
 Переменные окружения:
   JARVIS_CHROME_CDP_URL     debug-эндпоинт Chrome (по умолчанию http://127.0.0.1:9223);
@@ -55,7 +55,7 @@ _BLOCKED_MARKERS = (
 _last_challenge_ts: float = 0.0
 
 # Опциональный режим "присоединиться к уже запущенному Chrome пользователя" (CDP). Если пользователь сам запустил
-# свой обычный браузер с --remote-debugging-port, Jarvis использует именно его живой залогиненный профиль — это
+# свой обычный браузер с --remote-debugging-port, RelityCLI использует именно его живой залогиненный профиль — это
 # самый надёжный способ пройти антибот, когда отдельный запуск профиля Google блокирует по IP-репутации сети.
 _CDP_URL = os.environ.get("JARVIS_CHROME_CDP_URL", "http://127.0.0.1:9223")
 
@@ -90,7 +90,7 @@ def _locale_for(query: str) -> tuple[str, str]:
 
 
 def search_with_user_chrome(query: str, timeout_ms: int = 15_000) -> ToolResult:
-    """Ищет через реальный Chrome пользователя с постоянным профилем Jarvis.
+    """Ищет через реальный Chrome пользователя с постоянным профилем RelityCLI.
 
     Формат успешного результата идентичен остальным провайдерам (`_format_search_results`),
     поэтому UI и LLM-вход не меняются. При anti-bot проверке возвращает success=False, чтобы
@@ -117,7 +117,7 @@ def search_with_user_chrome(query: str, timeout_ms: int = 15_000) -> ToolResult:
 
     with sync_playwright() as p:
         page = None          # страница на которой выполняется поиск.
-        close_scope = ""     # что закрывать в конце: "page" для CDP-режима (браузер пользователя не трогаем) / иначе context Jarvis.
+        close_scope = ""     # что закрывать в конце: "page" для CDP-режима (браузер пользователя не трогаем) / иначе context RelityCLI.
         provider_label = "Google Chrome (профиль)"
 
         try:  # один общий try на весь сценарий запуска+поиска, чтобы finally всегда подчистил ресурсы.
@@ -127,7 +127,7 @@ def search_with_user_chrome(query: str, timeout_ms: int = 15_000) -> ToolResult:
                 page, close_scope = (context.new_page(), "page")
                 provider_label = "Google Chrome (живая сессия пользователя)"
 
-            else:  # автономный запуск отдельного постоянного профиля Jarvis.
+            else:  # автономный запуск отдельного постоянного профиля RelityCLI.
                 context = p.chromium.launch_persistent_context(  # именно установленный Google Chrome пользователя, а не бандловый Chromium.
                     str(PROFILE_DIR),
                     channel="chrome",
@@ -259,7 +259,7 @@ def _parse_google_results(page: Any) -> List[Dict[str, str]]:
 
 
 def interactive_login() -> ToolResult:
-    """Один раз открывает видимый Chrome с профилем Jarvis, чтобы войти в аккаунт/решить капчу вручную."""
+    """Один раз открывает видимый Chrome с профилем RelityCLI, чтобы войти в аккаунт/решить капчу вручную."""
     try:
         from playwright.sync_api import sync_playwright  # noqa: WPS433
     except ImportError as exc:
@@ -289,9 +289,9 @@ def interactive_login() -> ToolResult:
 
 
 def open_user_chrome_with_debugging(port: int = 9223) -> ToolResult:
-    """Запускает обычный Chrome пользователя с debug-портом для CDP-подключения Jarvis.
+    """Запускает обычный Chrome пользователя с debug-портом для CDP-подключения RelityCLI.
 
-    Самый надёжный обход антибота: Jarvis подключается к живому браузеру, где уже есть logged-in
+    Самый надёжный обход антибота: RelityCLI подключается к живому браузеру, где уже есть logged-in
     Google-сессия и история профиля. Обязательное условие — других окон Chrome быть не должно, иначе
     macOS поднимет новую вкладку в существующем процессе без debug-порта (и профиль будет заблокирован).
     """
@@ -303,7 +303,7 @@ def open_user_chrome_with_debugging(port: int = 9223) -> ToolResult:
         ["pgrep", "-f", f"{chrome_bin.parent}/Google Chrome"], capture_output=True)
 
     if _cdp_available():  # pragma: no cover — зависит от внешних процессов.
-        return ToolResult(True, {"cdp_url": _CDP_URL}, "Chrome is already running with a debugging port. Jarvis will connect to it.")
+        return ToolResult(True, {"cdp_url": _CDP_URL}, "Chrome is already running with a debugging port. RelityCLI will connect to it.")
     if running_chrome.returncode == 0:
         return ToolResult(
             False, None,

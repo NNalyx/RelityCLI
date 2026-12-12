@@ -93,7 +93,7 @@ class PhoneRelay:
             data = {"url": url, "key": key, "enabled": enabled, "share_chats": share_chats, "agent_enabled": share_chats and agent_enabled}
             if enabled and (not previous["enabled"] or url != previous["url"] or key != previous["key"] or not self.online):
                 if self._request(data, "check").get("version") != 1:
-                    raise ValueError("Этот Worker использует другую версию Jarvis Remote.")
+                    raise ValueError("Этот Worker использует другую версию RelityCLI Remote.")
             _SETTINGS.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
             path = None
             try:
@@ -113,7 +113,7 @@ class PhoneRelay:
         with self.lock:
             data = self.settings()
             if not data["enabled"] or not self.online:
-                raise ValueError("Дождитесь подключения Jarvis к Worker.")
+                raise ValueError("Дождитесь подключения RelityCLI к Worker.")
             token = secrets.token_hex(32)
             self._request(data, "invite", invite=token)
             url = f'{data["url"]}/#pair={token}'
@@ -222,7 +222,7 @@ class PhoneRelay:
                         threading.Thread(target=self._handle_ui, args=(socket, peer, grant, request_id,
                                          frame, share_chats, agent_enabled, ui_slots), daemon=True).start()
                     else:
-                        self._send_ui(socket, peer, request_id, 429, {"detail": "Jarvis занят, повторите запрос."})
+                        self._send_ui(socket, peer, request_id, 429, {"detail": "RelityCLI занят, повторите запрос."})
                     continue
                 if action == "sync":
                     now = time.monotonic()
@@ -294,7 +294,7 @@ class PhoneRelay:
 
         try:
             if not shared:
-                raise HTTPException(403, "Включите синхронизацию чатов в настройках Jarvis на Mac.")
+                raise HTTPException(403, "Включите синхронизацию чатов в настройках RelityCLI на Mac.")
             args = frame.get("args")
             if not isinstance(args, dict):
                 raise HTTPException(400, "Некорректный запрос.")
@@ -351,7 +351,7 @@ class PhoneRelay:
 
         try:
             if not self.chat_lock.acquire(blocking=False):
-                send("error", "Jarvis занят на Mac. Повторите запрос позже.")
+                send("error", "RelityCLI занят на Mac. Повторите запрос позже.")
                 return
             try:
                 agent = self.agent()

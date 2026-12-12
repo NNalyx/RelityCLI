@@ -102,7 +102,7 @@ export class JarvisRelay extends DurableObject {
       const { invite, key } = await body(request) || {};
       if (!TOKEN.test(invite || "")) return json({ error: "Invalid invite." }, 400);
       if (!this.ctx.getWebSockets("host").some(socket => socket.readyState === WebSocket.OPEN)) {
-        return json({ error: "Jarvis is offline." }, 503);
+        return json({ error: "RelityCLI is offline." }, 503);
       }
       const hash = hex(await digest(invite));
       const token = hex(crypto.getRandomValues(new Uint8Array(32)));
@@ -230,9 +230,9 @@ export class JarvisRelay extends DurableObject {
       if (!host) {
         socket.send(JSON.stringify({ type: "status", online: false }));
         if (frame.type === "ui") return socket.send(JSON.stringify({ type: "ui", data: {
-          request: frame.request, status: 503, part: JSON.stringify({ detail: "Jarvis на Mac сейчас офлайн." }), last: true,
+          request: frame.request, status: 503, part: JSON.stringify({ detail: "RelityCLI на Mac сейчас офлайн." }), last: true,
         } }));
-        return socket.send(JSON.stringify({ type: "error", text: "Jarvis is offline." }));
+        return socket.send(JSON.stringify({ type: "error", text: "RelityCLI is offline." }));
       }
       const payload = { peer: sender.id, grant: sender.grant, type: frame.type };
       if (frame.type === "ui") Object.assign(payload, { request: frame.request, operation: frame.operation, args: frame.args });

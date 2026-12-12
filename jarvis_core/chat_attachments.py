@@ -1,4 +1,4 @@
-"""Persistent copies of files explicitly attached to a Jarvis chat."""
+"""Persistent copies of files explicitly attached to a RelityCLI chat."""
 
 import json
 import mimetypes

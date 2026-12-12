@@ -1,4 +1,4 @@
-"""Shared mutable state for Jarvis."""
+"""Shared mutable state for RelityCLI."""
 import threading
 from typing import Callable, Optional
 

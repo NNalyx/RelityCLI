@@ -117,7 +117,7 @@ def _search_weather(query: str) -> ToolResult:
             response = session.get(
                 "https://geocoding-api.open-meteo.com/v1/search",
                 params={"name": name, "count": 10, "language": "ru", "format": "json"},
-                headers={"User-Agent": "Jarvis/1.0 (weather lookup)"},
+                headers={"User-Agent": "RelityCLI/1.0 (weather lookup)"},
                 timeout=(3, 6),
             )
             response.raise_for_status()
@@ -158,7 +158,7 @@ def _search_weather(query: str) -> ToolResult:
                 "timezone": timezone,
                 "forecast_days": 1,
             },
-            headers={"User-Agent": "Jarvis/1.0 (weather lookup)"},
+            headers={"User-Agent": "RelityCLI/1.0 (weather lookup)"},
             timeout=(3, 6),
         )
         forecast_response.raise_for_status()
@@ -505,7 +505,7 @@ def _read_with_browser(url: str) -> Dict[str, str]:
 def _read_with_http(url: str) -> Dict[str, str]:
     response = requests.get(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; JARVIS/1.0; +https://localhost)"},
+        headers={"User-Agent": "Mozilla/5.0 (compatible; RelityCLI/1.0; +https://localhost)"},
         timeout=_REQUEST_TIMEOUT,
         allow_redirects=True,
     )

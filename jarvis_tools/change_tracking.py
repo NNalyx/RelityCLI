@@ -188,7 +188,7 @@ def apply_file_change(session_id, path, action, owner=None):
         if not change:
             return None, "Откат и повтор доступны для файлов последнего цикла"
         if change.conflicted:
-            return None, "Между действиями Jarvis файл был изменён вручную"
+            return None, "Между действиями RelityCLI файл был изменён вручную"
         target = Path(path)
         expected = change.before if change.rolled_back else change.after
         try:

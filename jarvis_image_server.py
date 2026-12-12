@@ -45,7 +45,7 @@ DEFAULT_CFG_SCALE = 1.0
 DEFAULT_SAMPLER = "euler"
 DEFAULT_STRENGTH = 0.75
 
-app = FastAPI(title="Jarvis Image Server", version="1.0.0")
+app = FastAPI(title="RelityCLI Image Server", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

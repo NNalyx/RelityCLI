@@ -23,14 +23,14 @@ html = html.replace('  <script>window.API_TOKEN = "{{API_TOKEN}}";</script>\n', 
 html = html.replace('<html lang="ru">', '<html lang="ru" class="phone-relay-page">')
 html = html.replace('width=device-width, initial-scale=1.0', 'width=device-width, initial-scale=1.0, viewport-fit=cover')
 html = html.replace("<body>", '<body class="phone-relay-ui">')
-html = html.replace('<h1>Jarvis</h1>', '<h1>Jarvis</h1>\n        <a id="phone-legacy-link" class="hint hidden" href="/legacy.html">Открыть прежний интерфейс</a>')
+html = html.replace('<h1>RelityCLI</h1>', '<h1>RelityCLI</h1>\n        <a id="phone-legacy-link" class="hint hidden" href="/legacy.html">Открыть прежний интерфейс</a>')
 html = html.replace(
     '<span id="loading-status-text">Ожидание запуска...</span>',
-    '<span id="loading-status-text" role="status">Подключаюсь к Jarvis на Mac…</span>',
+    '<span id="loading-status-text" role="status">Подключаюсь к RelityCLI на Mac…</span>',
 )
 html = html.replace(
-    'role="status">Подключаюсь к Jarvis на Mac…</span>\n      </div>',
-    'role="status">Подключаюсь к Jarvis на Mac…</span>\n      </div>\n'
+    'role="status">Подключаюсь к RelityCLI на Mac…</span>\n      </div>',
+    'role="status">Подключаюсь к RelityCLI на Mac…</span>\n      </div>\n'
     '      <button id="phone-retry" class="ghost hidden" type="button">Повторить подключение</button>',
 )
 html = html.replace('<head>', f'<head>\n  <link rel="stylesheet" href="/phone-app.css?v={version}">')
@@ -47,7 +47,7 @@ panel = html.index('>', html.index('id="settings-model"')) + 1
 html = html[:panel] + '''
           <section class="settings-panel" id="phone-model-panel">
             <h3 id="phone-model-label">Модель на Mac</h3>
-            <p class="hint">Jarvis использует выбранную на Mac модель и её инструменты.</p>
+            <p class="hint">RelityCLI использует выбранную на Mac модель и её инструменты.</p>
           </section>''' + html[panel:]
 html = "\n".join(line.rstrip() for line in html.splitlines()) + "\n"
 (public / "index.html").write_text(html.replace("{{ASSET_VERSION}}", version), encoding="utf-8")

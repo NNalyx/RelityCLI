@@ -1,4 +1,4 @@
-"""MLX (macOS Apple Silicon) backend for Jarvis."""
+"""MLX (macOS Apple Silicon) backend for RelityCLI."""
 
 import sys
 
